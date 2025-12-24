@@ -98,6 +98,7 @@ class ResourceUsagePlugin: FlutterPlugin, MethodCallHandler {
             val relAvgUsagePercentNorm = relAvgUsagePercent / numCores
 
             result.success(relAvgUsagePercentNorm.toDouble())
+            
         }
 
 
@@ -110,13 +111,24 @@ class ResourceUsagePlugin: FlutterPlugin, MethodCallHandler {
         // val availableMemory = memoryInfo.availMem
         // val usedMemory = totalMemory - availableMemory
         // Returns in MB
-        //result.success((usedMemory / (1024 * 1024)).toDouble())
+        // result.success((usedMemory / (1024 * 1024)).toDouble())
 
         val memoryInfo = Debug.MemoryInfo()
         Debug.getMemoryInfo(memoryInfo)
         val totalPSS = (memoryInfo.totalPss / 1024).toDouble()
 
         result.success(totalPSS)
+
+        // val mi = ActivityManager.MemoryInfo()
+        // val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        // activityManager.getMemoryInfo(mi)
+        // val availableMegs = mi.availMem / 0x100000L
+        // val totalMemory = mi.totalMem / 0x100000L
+
+        // val totalUsage = totalMemory - availableMegs
+
+        // MB
+        // result.success(totalUsage.toDouble())
 
     }
     else {
